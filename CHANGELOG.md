@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.10] - 2026-12-27
+
+### Fixed
+
+- Require patched Debian SRT and TIFF libraries for media processing and refresh the Python packaging tools. No data migration is required.
+
 ## [0.2.9] - 2026-11-05
 
 ### Fixed
