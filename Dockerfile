@@ -1,13 +1,15 @@
 FROM node:24-bookworm-slim
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates ffmpeg libgomp1 python3 python3-venv \
+    && apt-get install -y --no-install-recommends ca-certificates ffmpeg libsrt1.5-gnutls libtiff6 libgomp1 python3 python3-venv \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libsrt1.5-gnutls)" ge 1.5.1-1+deb12u2 \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libtiff6)" ge 4.5.0-6+deb12u5 \
     && rm -rf /var/lib/apt/lists/* \
     && python3 -m venv /opt/oma-python
 
 WORKDIR /app
 COPY requirements-docker.txt ./
-RUN /opt/oma-python/bin/pip install --no-cache-dir --upgrade 'pip>=25,<27' \
+RUN /opt/oma-python/bin/pip install --no-cache-dir --upgrade 'pip>=25,<27' 'setuptools>=78.1.1,<79' \
     && /opt/oma-python/bin/pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu 'torch>=2.6,<3' \
     && /opt/oma-python/bin/pip install --no-cache-dir -r requirements-docker.txt \
     && /opt/oma-python/bin/pip check \
